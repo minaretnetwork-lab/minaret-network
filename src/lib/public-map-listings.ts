@@ -108,4 +108,6 @@ export const reviewedMapPins: Readonly<Record<string, ReviewedPin>> = {
   "57bdf6eb42bc40569b9f84429": { fingerprint: "02e502ec02f9f007ccfa7062407d4c183aedad914738d85926438f7d14feb061", latitude: 44.1269719, longitude: -79.4589908, locality: "East Gwillimbury" },
   // AK DRIVING SCHOOL: City of Toronto One Address Repository.
   "281521ab-b7e1-446c-a2ed-d0b1df5f7856": { fingerprint: "175afdbaded9ea00f34e7921f0a62c9b654c0f6bf77c873fcfc9d5420e24b0d3", latitude: 43.8162907, longitude: -79.2227222, locality: "Scarborough" },
+  // Farma's Kitchen: corrected public listing address; York Region Address Point dataset.
+  "58308eac-ffcc-459d-b573-287fc7b29d76": { fingerprint: "90832d2f89776f3b7dac3c62ae6a47002c93edecb11d6823dede74f34821f297", latitude: 44.2222318, longitude: -79.4622063, locality: "Keswick" },
 };
