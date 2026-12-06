@@ -85,4 +85,27 @@ export const reviewedMapPins: Readonly<Record<string, ReviewedPin>> = {
   "71580267a7404b46bab821f2d": { fingerprint: "1c8d83e00f7b953ec485e20d32f8f3c4598da81a27b55e4baabb6861cd1f0c73", latitude: 43.7043639, longitude: -79.4756309, locality: "North York" },
   // AQJ Garage Door: https://www.provenexpert.com/en-us/aqj-garage-doors/ | City of Toronto One Address Repository
   "c85389ac062c44b4852abc52e": { fingerprint: "a73950a720ba222f3bc6dee88d10b7af3956cbbd946cd0c421a4e20ecaf11074", latitude: 43.740225, longitude: -79.3229558, locality: "North York" },
+
+  // Explicitly approved published-address pins. These pinpoint the location shown
+  // on Minaret, not a confirmed storefront or guarantee of walk-in availability.
+  // LA Plus electrical: York Region Address Point dataset.
+  "cda30332-3234-4588-92e6-ab1a07b97f82": { fingerprint: "4089adeda02af2a7a7213931e26164e29a59bddc3cb881f2ebcb5648abefb481", latitude: 44.2235862, longitude: -79.464246, locality: "Keswick" },
+  // Nuvaro AI: York Region Address Point dataset.
+  "6ccad23f-83a9-4e33-b3f4-c200f520d72b": { fingerprint: "e31233b3849b6d9e1852f5bc86c6ccb07a3266b0c60ffd825dc54c15f121fd22", latitude: 44.1265353, longitude: -79.4533507, locality: "East Gwillimbury" },
+  // Friday Islamic School Georgina: York Region Address Point dataset.
+  "a9e6ef53a023406e90d026d5e": { fingerprint: "605103d83c47adc04b8eda73943f61c3c3ddda6b99ed99d3e248707e0cc235d5", latitude: 44.1975192, longitude: -79.4576338, locality: "Keswick" },
+  // K&K Plumbing Services: OpenStreetMap address point; NRCan exact street corroboration.
+  "e063aa415cd245168974a04ed": { fingerprint: "310bcb4ad1ce7cc4cc330089f99f600197c0e25fdc22dd488f47288e5d0f041c", latitude: 44.1117729, longitude: -79.589117, locality: "Bradford" },
+  // NMA Engineering Group: York Region Address Point dataset.
+  "cb413c9b-5414-4827-8174-90d310d607cc": { fingerprint: "4d8609927a6687f4d48b0021044a085f47407459929b8f596d60b985214ff80f", latitude: 44.1967084, longitude: -79.4547662, locality: "Georgina" },
+  // Skinn Medspa and Salon: York Region Address Point dataset.
+  "b6f142c02c64404e9d75d216f": { fingerprint: "61104353a54fa6d5320cdf50e79d79d5bede292f002d54104ca7081050ebe8f6", latitude: 44.3048724, longitude: -79.3767987, locality: "Sutton" },
+  // Rahilas Kitchen: York Region Address Point dataset.
+  "0c2d1216a4424ff58e65afa33": { fingerprint: "79fd44b46a0a1e09d19a77b4f59f932a2f19214cd0bf9d917d5023dfa45eba5d", latitude: 44.2211389, longitude: -79.450696, locality: "Keswick" },
+  // Five Stars Heating and Cooling: York Region Address Point dataset.
+  "ee2a07e7ec71461da0f60ba7d": { fingerprint: "9784c88396af9962dba83c6c95e199edf0aa1181711d6b791f84114d452b8ada", latitude: 43.858167, longitude: -79.5491302, locality: "Vaughan" },
+  // Fatehme's Tailoring Services: York Region Address Point dataset.
+  "57bdf6eb42bc40569b9f84429": { fingerprint: "02e502ec02f9f007ccfa7062407d4c183aedad914738d85926438f7d14feb061", latitude: 44.1269719, longitude: -79.4589908, locality: "East Gwillimbury" },
+  // AK DRIVING SCHOOL: City of Toronto One Address Repository.
+  "281521ab-b7e1-446c-a2ed-d0b1df5f7856": { fingerprint: "175afdbaded9ea00f34e7921f0a62c9b654c0f6bf77c873fcfc9d5420e24b0d3", latitude: 43.8162907, longitude: -79.2227222, locality: "Scarborough" },
 };
