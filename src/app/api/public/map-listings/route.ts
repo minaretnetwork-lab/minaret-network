@@ -12,6 +12,7 @@ export async function GET() {
       where: {
         id: { in: Object.keys(reviewedMapPins) },
         status: "APPROVED",
+        category: { isActive: true },
       },
       select: {
         id: true,
@@ -19,6 +20,8 @@ export async function GET() {
         businessAddress: true,
         profileSlug: true,
         status: true,
+        phone: true,
+        whatsapp: true,
         category: { select: { name: true } },
       },
       orderBy: [{ businessName: "asc" }, { id: "asc" }],

@@ -22,7 +22,9 @@ import { getCurrentUser } from "@/lib/actions/auth";
 import { getExistingConversationWithProfessional } from "@/lib/actions/messages";
 import { getProfessionalDisplayPhotoUrl } from "@/lib/public-asset-url";
 import { isProfileAdmin } from "@/lib/profile-permissions";
-import { getInitials, buildWhatsAppUrl, formatDate } from "@/lib/utils";
+import { getInitials, formatDate } from "@/lib/utils";
+import { getPublicListingContact } from "@/lib/public-listing-contacts";
+import { publicBusinessWebsite } from "@/lib/public-directory-listings";
 import type { BadgeType } from "@/types";
 
 interface Props {
@@ -71,7 +73,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
   const name =
     professional.businessName ??
     (user
-      ? (user.displayName ?? [user.firstName, user.lastName].filter(Boolean).join(" ") ?? user.email)
+      ? (user.displayName ?? ([user.firstName, user.lastName].filter(Boolean).join(" ") || null))
       : null) ??
     professional.title ??
     "Business";
@@ -93,7 +95,9 @@ export default async function ProfessionalProfilePage({ params }: Props) {
   const mapsUrl = professional.businessAddress
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(professional.businessAddress)}`
     : null;
-  const websiteLabel = professional.website ? getWebsiteLabel(professional.website) : null;
+  const website = publicBusinessWebsite(professional.website);
+  const contact = getPublicListingContact(professional);
+  const websiteLabel = website ? getWebsiteLabel(website) : null;
 
   const approvedRecommendations = professional.recommendations.filter(
     (r) => r.status === "APPROVED"
@@ -182,13 +186,11 @@ export default async function ProfessionalProfilePage({ params }: Props) {
 
             <ContactLinks
               professionalId={professional.id}
-              professionalName={name}
-              phone={professional.phone}
-              email={professional.email}
-              website={professional.website}
+              phone={contact.phoneE164}
+              email={contact.email}
+              website={website}
               websiteLabel={websiteLabel}
-              whatsapp={professional.whatsapp}
-              whatsappHref={professional.whatsapp ? buildWhatsAppUrl(professional.whatsapp, `Hi ${name}, I found your profile on Minaret Network.`) : null}
+              whatsappHref={contact.whatsappUrl}
               isLoggedIn={!!currentUser}
               existingConversationId={existingConversation?.id}
             />

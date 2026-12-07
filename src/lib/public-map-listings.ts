@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { getPublicMapContact } from "./public-listing-contacts";
 
 type ReviewedPin = {
   fingerprint: string;
@@ -13,6 +14,8 @@ type PublicMapProfile = {
   businessAddress: string | null;
   profileSlug: string | null;
   status: string;
+  phone?: string | null;
+  whatsapp?: string | null;
   category: { name: string };
 };
 
@@ -41,6 +44,7 @@ export function buildPublicMapListings(
     const profilePath = profile.profileSlug
       ? `/professional/${encodeURIComponent(profile.profileSlug)}`
       : `/professionals/${encodeURIComponent(profile.id)}`;
+    const contact = getPublicMapContact(profile);
     return [{
       id: profile.id,
       name,
@@ -49,6 +53,7 @@ export function buildPublicMapListings(
       longitude: pin.longitude,
       profileUrl: `${origin}${profilePath}`,
       locality: pin.locality,
+      ...(contact ? { contact } : {}),
     }];
   });
 }

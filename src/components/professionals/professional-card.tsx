@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MapPin, Star, CheckCircle2, MessageCircle, Sparkles, ChevronDown, Mail, Phone, Send, Loader2 } from "lucide-react";
+import { MapPin, Star, CheckCircle2, MessageCircle, Sparkles, ChevronDown, Mail, Phone, Globe, Send, Loader2 } from "lucide-react";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import { ContactGateModal } from "@/components/ui/contact-gate-modal";
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { getInitials, buildWhatsAppUrl } from "@/lib/utils";
+import { getInitials } from "@/lib/utils";
+import type { PublicProfessionalCard } from "@/lib/public-professional-card";
 import { getProfessionalDisplayPhotoUrl } from "@/lib/public-asset-url";
-import type { ProfessionalWithRelations } from "@/types";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 interface ProfessionalCardProps {
-  professional: ProfessionalWithRelations;
+  professional: PublicProfessionalCard;
   isLoggedIn?: boolean;
 }
 
@@ -72,7 +72,7 @@ export function ProfessionalCard({ professional, isLoggedIn = true }: Profession
   const displayCategories = professional.categories?.length ? professional.categories : [category];
   const isSponsored = (professional as typeof professional & { isSponsored?: boolean }).isSponsored === true;
   const isFeatured = (professional as typeof professional & { isFeatured?: boolean }).isFeatured === true;
-  const isUnclaimed = professional.isAdminCreated && !professional.claimedByUserId;
+  const isUnclaimed = professional.isUnclaimed;
   const distanceKm = professional.fallbackDistanceKm;
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [messageDialogOpen, setMessageDialogOpen] = useState(false);
@@ -97,15 +97,11 @@ export function ProfessionalCard({ professional, isLoggedIn = true }: Profession
     avatarUrl: user?.avatarUrl ?? null,
   });
   const profileUrl = `/professionals/${professional.id}`;
-  const whatsappPhone = professional.whatsapp || professional.phone;
+  const { contact, website } = professional;
   const defaultLocation = serviceAreas[0]?.name ?? "";
   const mapsUrl = professional.businessAddress
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(professional.businessAddress)}`
     : null;
-
-  function openExternalContact(url: string) {
-    window.location.href = url;
-  }
 
   async function startDirectMessage() {
     const issue = messageIssue.trim();
@@ -349,40 +345,35 @@ export function ProfessionalCard({ professional, isLoggedIn = true }: Profession
               }
             />
           )}
-          {whatsappPhone && (
-            isLoggedIn ? (
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  openExternalContact(buildWhatsAppUrl(whatsappPhone));
-                }}
-                className="group/action relative h-8 w-8 flex items-center justify-center rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
-                aria-label={`WhatsApp ${name}`}
-              >
-                <ActionTooltip label="WhatsApp" />
-                <WhatsAppIcon className="h-4 w-4" />
-              </button>
-            ) : (
-              <ContactGateModal
-                professionalId={professional.id}
-                professionalName={name}
-                trigger={
-                  <button
-                    type="button"
-                    className="group/action relative h-8 w-8 flex items-center justify-center rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
-                    aria-label={`WhatsApp ${name}`}
-                  >
-                    <ActionTooltip label="WhatsApp" />
-                    <WhatsAppIcon className="h-4 w-4" />
-                  </button>
-                }
-              />
-            )
-          )}
-          {professional.email && (
+          {contact.whatsappUrl && (
             <a
-              href={`mailto:${professional.email}`}
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="group/action relative h-8 w-8 flex items-center justify-center rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
+              aria-label={`WhatsApp ${name}`}
+            >
+              <ActionTooltip label="WhatsApp" />
+              <WhatsAppIcon className="h-4 w-4" />
+            </a>
+          )}
+          {website && (
+            <a
+              href={website}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="group/action relative h-8 w-8 flex items-center justify-center rounded-lg border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors"
+              aria-label={`Website for ${name}`}
+            >
+              <ActionTooltip label="Website" />
+              <Globe className="h-3.5 w-3.5" />
+            </a>
+          )}
+          {contact.email && (
+            <a
+              href={`mailto:${contact.email}`}
               onClick={(event) => event.stopPropagation()}
               className="group/action relative h-8 w-8 flex items-center justify-center rounded-lg border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors"
               aria-label={`Email ${name}`}
@@ -391,9 +382,9 @@ export function ProfessionalCard({ professional, isLoggedIn = true }: Profession
               <Mail className="h-3.5 w-3.5" />
             </a>
           )}
-          {professional.phone && (
+          {contact.phoneE164 && (
             <a
-              href={`tel:${professional.phone.replace(/[^\d+]/g, "")}`}
+              href={`tel:${contact.phoneE164}`}
               onClick={(event) => event.stopPropagation()}
               className="group/action relative h-8 w-8 flex items-center justify-center rounded-lg border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors"
               aria-label={`Call ${name}`}

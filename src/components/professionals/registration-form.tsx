@@ -1065,7 +1065,7 @@ export function ProfessionalRegistrationForm({ mosques, categories, serviceAreas
             <>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-0.5">Contact & affiliation</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">How should people reach you, and which mosque are you affiliated with?</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Business phone, email, website and WhatsApp entered here are shown publicly on approved listings. Leave any contact field blank if you do not want it published.</p>
               </div>
 
               {/* Contact */}

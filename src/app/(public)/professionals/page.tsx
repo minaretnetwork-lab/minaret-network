@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { SearchBar } from "@/components/professionals/search-bar";
 import { SearchFilters } from "@/components/professionals/search-filters";
 import { ProfessionalCard } from "@/components/professionals/professional-card";
+import { buildPublicProfessionalCard } from "@/lib/public-professional-card";
 import { getProfessionals } from "@/lib/actions/professionals";
 import { getCurrentUser } from "@/lib/actions/auth";
 import { prisma } from "@/lib/prisma";
@@ -75,7 +76,7 @@ async function ProfessionalsGrid({ filters }: { filters: SearchFiltersType }) {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
             {sponsored.map((p) => (
-              <ProfessionalCard key={p.id} professional={p} isLoggedIn={isLoggedIn} />
+              <ProfessionalCard key={p.id} professional={buildPublicProfessionalCard(p)} isLoggedIn={isLoggedIn} />
             ))}
           </div>
           {organic.length > 0 && (
@@ -90,7 +91,7 @@ async function ProfessionalsGrid({ filters }: { filters: SearchFiltersType }) {
       {organic.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
           {organic.map((p) => (
-            <ProfessionalCard key={p.id} professional={p} isLoggedIn={isLoggedIn} />
+            <ProfessionalCard key={p.id} professional={buildPublicProfessionalCard(p)} isLoggedIn={isLoggedIn} />
           ))}
         </div>
       )}

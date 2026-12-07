@@ -1,19 +1,16 @@
 "use client";
 
-import { Phone, Mail, Globe, MessageCircle, Lock } from "lucide-react";
+import { Phone, Mail, Globe, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ContactGateModal } from "@/components/ui/contact-gate-modal";
 import { incrementContactClick } from "@/lib/actions/sponsored";
 
 interface Props {
   professionalId: string;
-  professionalName: string;
   phone?: string | null;
   email?: string | null;
   website?: string | null;
   websiteLabel?: string | null;
-  whatsapp?: string | null;
   whatsappHref?: string | null;
   isLoggedIn: boolean;
   existingConversationId?: string | null;
@@ -30,12 +27,10 @@ function track(professionalId: string, type: "phone" | "email" | "whatsapp") {
 
 export function ContactLinks({
   professionalId,
-  professionalName,
   phone,
   email,
   website,
   websiteLabel,
-  whatsapp,
   whatsappHref,
   isLoggedIn,
   existingConversationId,
@@ -44,38 +39,24 @@ export function ContactLinks({
     <>
       <div className="mt-5 space-y-2">
         {phone && (
-          isLoggedIn ? (
-            <a
-              href={`tel:${phone}`}
-              onClick={() => track(professionalId, "phone")}
-              className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-green-700 w-full justify-center"
-            >
-              <Phone className="h-4 w-4 flex-shrink-0" />
-              {phone}
-            </a>
-          ) : (
-            <a href={`/auth/login?redirectTo=/professionals/${professionalId}`} className="flex items-center gap-2 text-sm text-emerald-600 hover:text-emerald-700 w-full justify-center">
-              <Lock className="h-4 w-4 flex-shrink-0" />
-              Sign in to see phone
-            </a>
-          )
+          <a
+            href={`tel:${phone}`}
+            onClick={() => track(professionalId, "phone")}
+            className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-green-700 w-full justify-center"
+          >
+            <Phone className="h-4 w-4 flex-shrink-0" />
+            {phone}
+          </a>
         )}
         {email && (
-          isLoggedIn ? (
-            <a
-              href={`mailto:${email}`}
-              onClick={() => track(professionalId, "email")}
-              className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-green-700 w-full justify-center break-all"
-            >
-              <Mail className="h-4 w-4 flex-shrink-0" />
-              {email}
-            </a>
-          ) : (
-            <a href={`/auth/login?redirectTo=/professionals/${professionalId}`} className="flex items-center gap-2 text-sm text-emerald-600 hover:text-emerald-700 w-full justify-center">
-              <Lock className="h-4 w-4 flex-shrink-0" />
-              Sign in to see email
-            </a>
-          )
+          <a
+            href={`mailto:${email}`}
+            onClick={() => track(professionalId, "email")}
+            className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-green-700 w-full justify-center break-all"
+          >
+            <Mail className="h-4 w-4 flex-shrink-0" />
+            {email}
+          </a>
         )}
         {website && (
           <a href={website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-green-700 w-full justify-center">
@@ -85,34 +66,19 @@ export function ContactLinks({
         )}
       </div>
 
-      {whatsapp && (
-        isLoggedIn ? (
-          <a
-            href={whatsappHref ?? `https://wa.me/${whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track(professionalId, "whatsapp")}
-            className="mt-4 flex"
-          >
-            <Button className="w-full bg-green-500 hover:bg-green-600 text-white gap-2">
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp
-            </Button>
-          </a>
-        ) : (
-          <div className="mt-4">
-            <ContactGateModal
-              professionalId={professionalId}
-              professionalName={professionalName}
-              trigger={
-                <Button className="w-full bg-green-500 hover:bg-green-600 text-white gap-2">
-                  <MessageCircle className="h-4 w-4" />
-                  Chat on WhatsApp
-                </Button>
-              }
-            />
-          </div>
-        )
+      {whatsappHref && (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track(professionalId, "whatsapp")}
+          className="mt-4 flex"
+        >
+          <Button className="w-full bg-green-500 hover:bg-green-600 text-white gap-2">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </Button>
+        </a>
       )}
 
       {isLoggedIn && existingConversationId && (
