@@ -9,6 +9,7 @@ type PublicDirectoryProfile = {
   status: string;
   businessName: string | null;
   profileSlug: string | null;
+  website?: string | null;
   category: PublicCategorySource;
   categories: readonly PublicCategorySource[];
   user: { displayName: string | null; firstName: string | null; lastName: string | null } | null;
@@ -18,6 +19,27 @@ export const publicDirectoryVersion = 1;
 
 const origin = "https://minaretnetwork.ca";
 const segment = /^[a-z0-9][a-z0-9_-]*$/i;
+
+// Expose only an ordinary HTTPS website, never phone, WhatsApp or account data.
+const publicDnsName = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])$/i;
+const privateSuffix = /(?:^|\.)(?:localhost|local|internal|lan|home|intranet|test|invalid|example|onion|arpa|alt)$/i;
+const messagingDomain = /(?:^|\.)(?:wa\.me|whatsapp\.com|whatsapp\.net|m\.me|messenger\.com|t\.me|telegram\.me|signal\.me|viber\.com)$/i;
+
+export function publicBusinessWebsite(value?: string | null): string | undefined {
+  const raw = value?.trim();
+  // No inferred schemes or unverified upgrades. Do not republish parameters
+  // that might carry contact details, credentials, or access tokens.
+  if (!raw || !/^https:\/\/[^/]/i.test(raw) || /[\s\p{Cc}\\?#]/u.test(raw)) return;
+  try {
+    const url = new URL(raw);
+    const host = url.hostname;
+    if (url.protocol !== "https:" || url.username || url.password || url.port ||
+        host.length > 253 || !publicDnsName.test(host) || privateSuffix.test(host) || messagingDomain.test(host)) return;
+    return url.href;
+  } catch {
+    return;
+  }
+}
 
 export function buildPublicDirectoryListings(profiles: readonly PublicDirectoryProfile[]) {
   return profiles.flatMap((profile) => {
@@ -41,6 +63,7 @@ export function buildPublicDirectoryListings(profiles: readonly PublicDirectoryP
         categories.push({ name: label, slug: candidate.slug });
       }
     }
+    const websiteUrl = publicBusinessWebsite(profile.website);
     return [{
       id: profile.id,
       name,
@@ -48,6 +71,7 @@ export function buildPublicDirectoryListings(profiles: readonly PublicDirectoryP
       categorySlug: category.slug,
       profileUrl: `${origin}${profilePath}`,
       categories,
+      ...(websiteUrl ? { websiteUrl } : {}),
     }];
   });
 }

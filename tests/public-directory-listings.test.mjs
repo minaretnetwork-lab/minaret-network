@@ -39,3 +39,18 @@ test("public view reflects additions, changed approval, deletion, and inactive p
   assert.deepEqual(buildPublicDirectoryListings([newListing]).map(x => x.id), ["contractor-2"]);
   assert.deepEqual(buildPublicDirectoryListings([{ ...newListing, category: { ...plumber, isActive: false } }]), []);
 });
+
+test("publishes only an eligible website on an approved listing", () => {
+  const [row] = buildPublicDirectoryListings([{ ...plumberBusiness, website: " HTTPS://WWW.Business.ca/services " }]);
+  assert.equal(row.websiteUrl, "https://www.business.ca/services");
+  assert.equal(buildPublicDirectoryListings([{ ...plumberBusiness, website: "https://business.ca", status: "PENDING" }]).length, 0);
+  for (const website of [
+    "business.ca", "http://business.ca/", "javascript:alert(1)", "tel:123", "https://user@business.ca/",
+    "https://business.ca:8443/", "https://127.0.0.1/", "https://[::1]/", "https://admin.lan/",
+    "https://wa.me/123", "https://api.whatsapp.com/send", "https://business.ca/?token=private",
+    "https://business.ca/#private", "https://business.ca\\test", "https:///business.ca/",
+  ]) {
+    const [entry] = buildPublicDirectoryListings([{ ...plumberBusiness, website }]);
+    assert.equal(Object.hasOwn(entry, "websiteUrl"), false, website);
+  }
+});

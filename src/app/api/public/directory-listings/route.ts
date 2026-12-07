@@ -15,6 +15,7 @@ export async function GET() {
         status: true,
         businessName: true,
         profileSlug: true,
+        website: true,
         category: { select: { name: true, slug: true, isActive: true } },
         categories: {
           where: { isActive: true },
