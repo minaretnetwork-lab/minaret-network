@@ -110,4 +110,6 @@ export const reviewedMapPins: Readonly<Record<string, ReviewedPin>> = {
   "281521ab-b7e1-446c-a2ed-d0b1df5f7856": { fingerprint: "175afdbaded9ea00f34e7921f0a62c9b654c0f6bf77c873fcfc9d5420e24b0d3", latitude: 43.8162907, longitude: -79.2227222, locality: "Scarborough" },
   // Farma's Kitchen: corrected public listing address; York Region Address Point dataset.
   "58308eac-ffcc-459d-b573-287fc7b29d76": { fingerprint: "90832d2f89776f3b7dac3c62ae6a47002c93edecb11d6823dede74f34821f297", latitude: 44.2222318, longitude: -79.4622063, locality: "Keswick" },
+  // Redfox Steam Clean: user-confirmed published business address; City of Burlington Address Points.
+  "e081588f627c46d6af036024e": { fingerprint: "3eaa5c26daca60746e8bae409e64d660883cc22352fb0de2ff865cd8164e7fa9", latitude: 43.3717236, longitude: -79.7839482, locality: "Burlington" },
 };
