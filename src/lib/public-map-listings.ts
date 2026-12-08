@@ -16,10 +16,26 @@ type PublicMapProfile = {
   status: string;
   phone?: string | null;
   whatsapp?: string | null;
+  bio?: string | null;
+  photoUrl?: string | null;
   category: { name: string };
 };
 
 const origin = "https://minaretnetwork.ca";
+
+// Ship only the actual profile-listed photo, never an account-avatar fallback.
+// Allow only Minaret's production public listing asset buckets, not arbitrary images.
+function publicMapImage(value?: string | null) {
+  if (!value) return;
+  try {
+    const url = new URL(value);
+    if (url.origin !== "https://osmlhdskgvigfprzpnrn.supabase.co" || url.username || url.password ||
+        !/^\/storage\/v1\/object\/public\/professional-(?:photos|logos)\/(?:[a-z0-9_-]+\/)+[a-z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(url.pathname)) return;
+    return url.origin + url.pathname;
+  } catch {
+    return;
+  }
+}
 
 export function publicMapFingerprint(name: string, address: string) {
   const normalize = (value: string) => value.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();
@@ -45,6 +61,8 @@ export function buildPublicMapListings(
       ? `/professional/${encodeURIComponent(profile.profileSlug)}`
       : `/professionals/${encodeURIComponent(profile.id)}`;
     const contact = getPublicMapContact(profile);
+    const description = profile.bio?.trim();
+    const imageUrl = publicMapImage(profile.photoUrl);
     return [{
       id: profile.id,
       name,
@@ -54,6 +72,10 @@ export function buildPublicMapListings(
       profileUrl: `${origin}${profilePath}`,
       locality: pin.locality,
       ...(contact ? { contact } : {}),
+      ...(description ? { description } : {}),
+      ...(imageUrl ? { imageUrl } : {}),
+      // Exact address already displayed on the same approved listing and verified against this pin.
+      businessAddress: address,
     }];
   });
 }

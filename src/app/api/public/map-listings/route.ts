@@ -22,6 +22,8 @@ export async function GET() {
         status: true,
         phone: true,
         whatsapp: true,
+        bio: true,
+        photoUrl: true,
         category: { select: { name: true } },
       },
       orderBy: [{ businessName: "asc" }, { id: "asc" }],
