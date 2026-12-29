@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -128,7 +129,7 @@ export default function PrivacyPage() {
               <strong>Links, registration and contact.</strong> If you choose to add a business, view or report a listing, or open website help, the app opens the Minaret website in your browser. Website registration, sign-in, consent and cookie settings apply there. Phone, WhatsApp and other business-website links open external services subject to their own privacy policies. The native apps do not collect the content of your calls or WhatsApp conversations.
             </p>
             <p>
-              <strong>Your choices.</strong> You can change location permissions and restore hidden businesses at any time. There is no native-app account to delete. For website account information, privacy questions, or access, correction and deletion requests relating to data we control, contact our Privacy Officer at <a href="mailto:salam@minaretnetwork.ca" className="underline underline-offset-2">salam@minaretnetwork.ca</a>, as described in Sections 11 and 13 below.
+              <strong>Your choices.</strong> You can change location permissions and restore hidden businesses at any time. There is no native-app account to delete. If you created a website account, <Link href="/delete-account" className="underline underline-offset-2 font-semibold">see how to delete your Minaret Network account and request associated data deletion</Link>. For website account information, privacy questions, or access, correction and deletion requests relating to data we control, contact our Privacy Officer at <a href="mailto:salam@minaretnetwork.ca" className="underline underline-offset-2">salam@minaretnetwork.ca</a>, as described in Sections 11 and 13 below.
             </p>
           </div>
         </section>
