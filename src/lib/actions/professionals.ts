@@ -12,6 +12,8 @@ import {
   findServiceAreaCoordinateBySlug,
 } from "@/lib/service-area-coordinates";
 import { normalizePublicAssetUrl } from "@/lib/public-asset-url";
+import { buildPublicDirectoryListings, publicDirectoryWhere, publicDirectorySelect } from "@/lib/public-directory-listings";
+import { matchesDirectorySearch, searchTokens } from "@/lib/directory-search-keywords";
 
 async function uploadToStorage(bucket: string, path: string, file: File): Promise<string> {
   const admin = createAdminClient();
@@ -61,17 +63,15 @@ export async function getProfessionals(
       ],
     });
   }
-  if (query) {
-    andFilters.push({
-      OR: [
-        { category: { name: { contains: query, mode: Prisma.QueryMode.insensitive } } },
-        { categories: { some: { name: { contains: query, mode: Prisma.QueryMode.insensitive } } } },
-        { user: { firstName: { contains: query, mode: Prisma.QueryMode.insensitive } } },
-        { user: { lastName: { contains: query, mode: Prisma.QueryMode.insensitive } } },
-        { user: { displayName: { contains: query, mode: Prisma.QueryMode.insensitive } } },
-        { businessName: { contains: query, mode: Prisma.QueryMode.insensitive } },
-      ],
+  if (query && searchTokens(query).length > 0) {
+    const candidates = await prisma.professional.findMany({
+      where: publicDirectoryWhere,
+      select: publicDirectorySelect,
     });
+    const matches = buildPublicDirectoryListings(candidates)
+      .filter(row => matchesDirectorySearch(row, query))
+      .map(row => row.id);
+    andFilters.push({ id: { in: matches } });
   }
 
   const where: Prisma.ProfessionalWhereInput = {

@@ -36,6 +36,7 @@ git push mn master
 
 - Professional directory with keyword, category, mosque, language, gender, badge, and service-area filters
 - Name and business autocomplete from the homepage
+- Shared directory search vocabulary for website search, autocomplete and the version-1 iOS directory feed: category aliases plus evidence-based service phrases from approved public profile names/bios. Keywords are regenerated from current listing data when read, so new approvals, edits and removals need no manual indexing or database migration. Search supports multi-word prefixes, accent folding and exact acronyms (e.g. AI, AC). No raw bio or contact details are added to the public keyword field.
 - GPS/location assistance and city autocomplete
 - Nearest-area fallback when an exact local match is unavailable
 - Multiple categories and service areas per professional listing

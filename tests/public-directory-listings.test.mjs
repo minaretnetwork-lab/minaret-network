@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { buildSearchKeywords } from "../src/lib/directory-search-keywords.ts";
 import { buildPublicDirectoryListings, publicDirectoryVersion } from "../src/lib/public-directory-listings.ts";
 
 const plumber = { name: "Plumber", slug: "plumber", isActive: true };
@@ -22,6 +23,7 @@ test("version one exposes only the exact public schema and active deduplicated c
     id: "contractor-1", name: "A Plumbing", category: "Plumber", categorySlug: "plumber",
     profileUrl: "https://minaretnetwork.ca/professional/a-plumbing",
     categories: [{ name: "Plumber", slug: "plumber" }, { name: "Electrician", slug: "electrician" }],
+    searchKeywords: buildSearchKeywords({ name: "A Plumbing", categories: [plumber, { name: "Electrician", slug: "electrician" }] }),
   }]);
 });
 

@@ -1,3 +1,5 @@
+import type { Prisma } from "@prisma/client";
+import { buildSearchKeywords } from "./directory-search-keywords";
 type PublicCategorySource = {
   name: string;
   slug: string;
@@ -10,12 +12,31 @@ type PublicDirectoryProfile = {
   businessName: string | null;
   profileSlug: string | null;
   website?: string | null;
+  bio?: string | null;
   category: PublicCategorySource;
   categories: readonly PublicCategorySource[];
   user: { displayName: string | null; firstName: string | null; lastName: string | null } | null;
 };
 
 export const publicDirectoryVersion = 1;
+
+export const publicDirectoryWhere = { status: "APPROVED", category: { isActive: true } } satisfies Prisma.ProfessionalWhereInput;
+
+export const publicDirectorySelect = {
+  id: true,
+  status: true,
+  businessName: true,
+  profileSlug: true,
+  bio: true,
+  website: true,
+  category: { select: { name: true, slug: true, isActive: true } },
+  categories: {
+    where: { isActive: true },
+    select: { name: true, slug: true, isActive: true },
+    orderBy: [{ name: "asc" }, { slug: "asc" }],
+  },
+  user: { select: { displayName: true, firstName: true, lastName: true } },
+} satisfies Prisma.ProfessionalSelect;
 
 const origin = "https://minaretnetwork.ca";
 const segment = /^[a-z0-9][a-z0-9_-]*$/i;
@@ -71,6 +92,7 @@ export function buildPublicDirectoryListings(profiles: readonly PublicDirectoryP
       categorySlug: category.slug,
       profileUrl: `${origin}${profilePath}`,
       categories,
+      searchKeywords: buildSearchKeywords({ name, bio: profile.bio, categories }),
       ...(websiteUrl ? { websiteUrl } : {}),
     }];
   });

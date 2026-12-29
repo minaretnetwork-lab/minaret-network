@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { buildPublicDirectoryListings, publicDirectoryWhere, publicDirectorySelect } from "@/lib/public-directory-listings";
+import { matchesDirectorySearch, matchesDirectoryName } from "@/lib/directory-search-keywords";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const q = (searchParams.get("q") ?? "").trim();
+  const q = (searchParams.get("q") ?? "").trim().slice(0, 300);
   const type = searchParams.get("type"); // "location" | null (default = keyword)
 
   if (q.length < 2) return NextResponse.json([]);
@@ -33,24 +35,17 @@ export async function GET(request: Request) {
       orderBy: { name: "asc" },
     }),
     prisma.professional.findMany({
-      where: {
-        status: "APPROVED",
-        OR: [
-          { businessName: { contains: q, mode: "insensitive" } },
-          { title: { contains: q, mode: "insensitive" } },
-          { user: { displayName: { contains: q, mode: "insensitive" } } },
-          { user: { firstName: { contains: q, mode: "insensitive" } } },
-        ],
-      },
-      select: {
-        id: true,
-        businessName: true,
-        title: true,
-        user: { select: { displayName: true, firstName: true, lastName: true } },
-      },
-      take: 4,
+      where: publicDirectoryWhere,
+      select: publicDirectorySelect,
+      orderBy: [{ businessName: "asc" }, { id: "asc" }],
     }),
   ]);
+
+  const matchingProfessionals = buildPublicDirectoryListings(professionals)
+    .filter(row => matchesDirectorySearch(row, q))
+    .sort((a, b) => Number(matchesDirectoryName(b, q)) - Number(matchesDirectoryName(a, q))
+      || a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
+    .slice(0, 4);
 
   type Suggestion = { label: string; type: "category" | "professional"; slug?: string };
   const suggestions: Suggestion[] = [
@@ -59,8 +54,8 @@ export async function GET(request: Request) {
       type: "category" as const,
       slug: c.slug,
     })),
-    ...professionals.map((p) => ({
-      label: p.businessName ?? p.user?.displayName ?? (`${p.user?.firstName ?? ""} ${p.user?.lastName ?? ""}`.trim() || "Business"),
+    ...matchingProfessionals.map((p) => ({
+      label: p.name,
       type: "professional" as const,
       slug: p.id,
     })),
