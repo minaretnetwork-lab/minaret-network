@@ -103,7 +103,35 @@ export default function PrivacyPage() {
 
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-500">Legal</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-slate-950 dark:text-white">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: August 19, 2026</p>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Website policy last updated: August 19, 2026</p>
+
+        <section id="native-apps" aria-labelledby="native-apps-title" className="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-5 sm:p-6 scroll-mt-6">
+          <h2 id="native-apps-title" className="font-serif text-xl font-semibold text-slate-950 dark:text-white">Minaret Network mobile app privacy</h2>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">iOS and Android supplement — December 29, 2026</p>
+          <div className="mt-4 space-y-4 text-sm leading-7 text-slate-700 dark:text-slate-300">
+            <p>
+              This supplement explains the native Minaret Network apps for iPhone/iPad and Android. The website policy below applies when you use minaretnetwork.ca, including website pages opened from the app.
+            </p>
+            <p>
+              <strong>Browsing, search and preferences.</strong> The native apps let you browse public business listings without a Minaret account or sign-in. They download public directory and map listings over HTTPS. Your search terms, category filters and nearby-business calculations take place on your device, not on our directory servers. The native apps do not include advertising, advertising identifiers, analytics tracking or session replay. Your hidden-business preferences are stored on your device and are not synced to Minaret; you can restore hidden listings in the app menu.
+            </p>
+            <p>
+              <strong>Technical requests and logs.</strong> Our website host, Vercel, serves the public directory feeds. When a public listing photo is displayed, the app may also request that image from Supabase Storage. Standard network information, such as IP address, request time, request URL, app/browser user agent and response or error information, may be processed and retained by our hosting, storage and network security providers to deliver, troubleshoot and protect their services. An image request identifies the public image requested. The photo delivery network may set a short-lived bot-protection cookie to help prevent abuse (see <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" className="underline underline-offset-2">Cloudflare&rsquo;s cookie information</a>). The apps do not attach a Minaret account ID or device advertising ID to these requests. Technical records may be subject to the providers&rsquo; operational and security retention settings; they are not the same as a native-app search history. Processing may take place outside Canada. See <a href="https://vercel.com/legal/privacy-notice" className="underline underline-offset-2">Vercel&rsquo;s privacy notice</a> and <a href="https://supabase.com/privacy" className="underline underline-offset-2">Supabase&rsquo;s privacy policy</a>.
+            </p>
+            <p>
+              <strong>Optional location access.</strong> While you use the app, iOS can use precise or approximate device location depending on your permission settings; Android requests approximate location for nearby-business features. The apps use location on the device to show your position, centre the map and order nearby businesses. They do not send your device coordinates to Minaret&rsquo;s directory servers or request background-location access. You can decline or revoke permission in device settings and still browse the directory.
+            </p>
+            <p>
+              <strong>Map services.</strong> The iOS app displays maps using Apple MapKit, which handles map requests separately under <a href="https://www.apple.com/legal/privacy/data/en/apple-maps/" className="underline underline-offset-2">Apple Maps &amp; Privacy</a>. The Android app uses MapLibre and OpenFreeMap for map tiles. Map requests disclose the area of the map displayed to the map provider; this may correspond to where you are if you centre the map on your location. OpenFreeMap operates its public tile service as an independent controller. Its ordinary access records omit IP addresses and the requested URLs, but failed-request records may include both, and security investigations may temporarily record IP addresses. OpenFreeMap states that access and error records are kept for seven days, with security-incident records deleted after investigation and no later than 30 days. See the <a href="https://openfreemap.org/privacy/" className="underline underline-offset-2">OpenFreeMap privacy policy</a> and <a href="https://openfreemap.org/tos/" className="underline underline-offset-2">terms of service</a>.
+            </p>
+            <p>
+              <strong>Links, registration and contact.</strong> If you choose to add a business, view or report a listing, or open website help, the app opens the Minaret website in your browser. Website registration, sign-in, consent and cookie settings apply there. Phone, WhatsApp and other business-website links open external services subject to their own privacy policies. The native apps do not collect the content of your calls or WhatsApp conversations.
+            </p>
+            <p>
+              <strong>Your choices.</strong> You can change location permissions and restore hidden businesses at any time. There is no native-app account to delete. For website account information, privacy questions, or access, correction and deletion requests relating to data we control, contact our Privacy Officer at <a href="mailto:salam@minaretnetwork.ca" className="underline underline-offset-2">salam@minaretnetwork.ca</a>, as described in Sections 11 and 13 below.
+            </p>
+          </div>
+        </section>
 
         <div className="mt-10 space-y-10">
 
